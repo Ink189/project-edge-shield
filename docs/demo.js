@@ -96,7 +96,7 @@ $("encrypt-file").addEventListener("click", async () => {
     const keys = await sessionKeys;
     const sealed = await seal({filename:file.name, content:toBase64(new Uint8Array(await file.arrayBuffer()))}, keys.encryption);
     const container = {format:"EdgeShield-browser-demo-v1", ...sealed};
-    download(new Blob([JSON.stringify(container)],{type:"application/json"}), `${file.name}.edgeweb`);
+    download(new Blob([JSON.stringify(container)],{type:"application/json"}), "edgeshield-protected.edgeweb");
     $("file-status").textContent = "Готово. Восстановите файл в этой же вкладке, не перезагружая её.";
   } catch (error) { $("file-status").textContent = `Ошибка: ${error.message}`; }
 });
