@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивная учебная демонстрация защиты данных умного города.">
+  <title>EdgeShield — лаборатория защиты данных</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-icon">⬡</span><span><strong>Edge<span>Shield</span></strong><small>SMART CITY SECURITY LAB</small></span></a>
+    <span class="badge">БРАУЗЕРНАЯ ДЕМОНСТРАЦИЯ</span>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div><p class="eyebrow">ИССЛЕДОВАТЕЛЬСКИЙ ПРОТОТИП / EDGE COMPUTING</p><h1>Путь данных<br><span>под защитой</span></h1><p class="lead">Посмотрите, как могут обрабатываться персональные и пространственные данные до передачи от датчика к получателю.</p>
+      <div class="hero-actions"><a href="#experiment" class="button primary">Провести опыт ↓</a><a href="#about" class="button secondary">Об ограничениях</a></div></div>
+      <div class="hero-graphic" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield">⬡<span>✓</span></div><span class="floating node-one">CAM</span><span class="floating node-two">IoT</span><span class="floating node-three">RX</span></div>
+    </section>
+    <section class="notice" role="note"><strong>Важно: учебная модель, не средство промышленной защиты.</strong> На этой странице всё вычисляется в браузере; сеть, наблюдатель и сервер только моделируются. Не используйте настоящие персональные данные или важные файлы. Это не Python-стенд из репозитория.</section>
+    <section class="panel" id="experiment">
+      <div class="section-heading"><div><p class="eyebrow">01 / ИНТЕРАКТИВНЫЙ ОПЫТ</p><h2>Что увидит наблюдатель?</h2><p>Сравните одинаковые тестовые поля до и после обработки. Время и идентификатор пакета меняются при каждом запуске.</p></div><span class="badge green">СИНТЕТИЧЕСКИЕ ДАННЫЕ</span></div>
+      <div class="route" aria-label="Источник, обработка, модель наблюдателя, модель получателя"><div><span>01</span><strong>Камера / IoT</strong><small>Тестовый пакет</small></div><b>→</b><div><span>02</span><strong>EdgeShield</strong><small>Обработка</small></div><b>→</b><div><span>03</span><strong>Наблюдатель</strong><small>Копия в модели</small></div><b>→</b><div><span>04</span><strong>Получатель</strong><small>Ключ в браузере</small></div></div>
+      <div class="controls">
+        <label>Источник <select id="device"><option>CAM-01</option><option>CAM-02</option><option>IOT-03</option></select></label>
+        <button id="run-raw" class="button secondary" type="button">Показать без защиты</button>
+        <button id="run-secure" class="button primary" type="button">Показать с защитой</button>
+      </div>
+      <p id="status" class="status" role="status">Выберите сценарий, чтобы начать опыт.</p>
+      <div class="results">
+        <article class="result"><p class="eyebrow">01 / ИСТОЧНИК</p><h3>Исходный пакет</h3><dl id="source"><dt>Ожидание</dt><dd>Нажмите одну из кнопок выше.</dd></dl></article>
+        <article class="result"><p class="eyebrow">02 / НАБЛЮДАТЕЛЬ</p><h3>Видимое сообщение</h3><dl id="observed"><dt>Ожидание</dt><dd>Данные ещё не обработаны.</dd></dl></article>
+        <article class="result"><p class="eyebrow">03 / ПОЛУЧАТЕЛЬ</p><h3>Результат модели</h3><dl id="received"><dt>Ожидание</dt><dd>Опыт ещё не проведён.</dd></dl></article>
+      </div>
+      <div class="metrics"><div><small>РАЗМЕР JSON</small><strong id="bytes">—</strong><span>байт</span></div><div><small>ОБРАБОТКА В БРАУЗЕРЕ</small><strong id="duration">—</strong><span>мс</span></div><div><small>СЕТЕВАЯ ЗАДЕРЖКА</small><strong>—</strong><span>не измеряется</span></div></div>
+      <details><summary>Посмотреть данные модели в JSON</summary><p>Показаны данные в памяти страницы, а не перехват сетевого трафика.</p><pre id="json">Ожидание…</pre></details>
+    </section>
+    <section class="explain" id="about">
+      <div class="section-heading"><div><p class="eyebrow">02 / ПОНЯТНО О СЛОЖНОМ</p><h2>Три разных механизма</h2></div></div>
+      <div class="explain-grid">
+        <article class="panel"><span class="number">01</span><h3>Псевдонимизация</h3><p>HMAC-SHA-256 заменяет ИИН и госномер значениями, вычисленными с ключом. Одинаковые значения связуемы, поэтому это не полная анонимность.</p></article>
+        <article class="panel"><span class="number">02</span><h3>Маскирование</h3><p>Часть номера телефона скрывается символами, но начало и конец остаются видимыми. Данные по-прежнему могут раскрывать информацию.</p></article>
+        <article class="panel"><span class="number">03</span><h3>Шифрование</h3><p>Координаты шифруются в браузере с помощью AES-GCM. В локальной версии Python вместо этого используется Fernet; форматы не совместимы.</p></article>
+      </div>
+    </section>
+    <section class="panel files">
+      <div class="section-heading"><div><p class="eyebrow">03 / УЧЕБНЫЙ ФАЙЛ</p><h2>Шифрование и восстановление</h2><p>Попробуйте на небольшом вымышленном документе размером не более 2 МиБ.</p></div></div>
+      <p class="warning"><strong>Ключ временный:</strong> файл можно восстановить только в этой вкладке до её перезагрузки или закрытия. Формат <code>.edgeweb</code> несовместим с <code>.edge</code> из Python-версии. Не используйте важные файлы.</p>
+      <div class="file-actions">
+        <label class="file-label">Тестовый файл <input id="file" type="file"></label>
+        <button id="encrypt-file" type="button" class="button primary">Зашифровать и скачать</button>
+        <label class="file-label">Файл .edgeweb <input id="restore-file" type="file" accept=".edgeweb,application/json"></label>
+        <button id="decrypt-file" type="button" class="button secondary">Восстановить и скачать</button>
+      </div>
+      <p id="file-status" class="status" role="status">Ожидание файла.</p>
+    </section>
+    <section class="panel about-project"><div><p class="eyebrow">04 / ПОЛНАЯ ВЕРСИЯ</p><h2>Исследовательский стенд на Python</h2><p>Полная локальная версия использует три службы FastAPI и HTTP loopback: агент, контролируемый ретранслятор и получатель. Наблюдатель видит тело запроса, а не выполняет атаку на чужую сеть.</p><p>На GitHub Pages доступна отдельная браузерная модель без Python-сервера и без реальной сетевой передачи. Ни один из вариантов не предназначен для реальных персональных данных.</p><a class="button secondary" href="https://github.com/Ink189/project-edge-shield">Исходный код на GitHub ↗</a></div></section>
+    <footer>EdgeShield · Исследовательский прототип · Только синтетические данные</footer>
+  </main>
+</body>
+</html>

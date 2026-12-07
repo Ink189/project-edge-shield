@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-07T16:00:43+00:00",
+  "samples_per_scenario": 1000,
+  "warmup_protected_operations": 100,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "python": "3.14.3",
+  "cryptography": "50.0.2",
+  "scope": "Single-process packet transformation and JSON encoding, no network, no key generation.",
+  "raw": {
+    "median_ms": 0.0037,
+    "p95_ms": 0.0055,
+    "bytes": 250
+  },
+  "protected": {
+    "median_ms": 0.0175,
+    "p95_ms": 0.0275,
+    "bytes": 497
+  }
+}

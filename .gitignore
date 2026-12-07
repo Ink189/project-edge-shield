@@ -1,0 +1,6 @@
+.edge_keys
+__pycache__/
+.venv/
+*.edge
+*.edgeweb
+.env
